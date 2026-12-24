@@ -1,13 +1,13 @@
-<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MathEcon · 人工智能辅助经济学研究</title>
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>MathEcon 2.0 · 人工智能辅助经济学研究</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#152f36;font:clamp(17px,1.54vw,24px)/1.65 system-ui,"PingFang SC",sans-serif}header,footer{display:flex;align-items:center;gap:16px;padding:12px 5vw;font-size:15px;background:inherit;position:fixed;left:0;right:0;z-index:2}header{top:0;border-bottom:1px solid #ced7d0}footer{bottom:0;border-top:1px solid #ced7d0}header b{font: bold 24px Georgia}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bccbc7;border-radius:6px;padding:6px 12px;cursor:pointer;max-width:44vw}button:hover,button.on{background:#15454a;color:white}#bar{height:4px;background:#da613b;position:absolute;top:-2px;left:0}main{margin:0 auto;width:min(87%,1350px);padding:92px 0 100px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}h1,h2,h3,p{margin:0}h1{font:700 clamp(37px,4.9vw,82px)/1.27 Georgia,"Songti SC",serif;letter-spacing:-.035em}h2{font:700 clamp(28px,3.2vw,56px)/1.3 Georgia,"Songti SC",serif;margin:.35em 0 .55em}h3{font-size:1.07em;margin:.6em 0 .2em}p{margin:.38em 0}small,label{font:600 .74em/1.6 monospace;color:#a54124;letter-spacing:.08em}a{color:#116867;text-underline-offset:5px;text-decoration-thickness:1px}aside{display:flex;gap:12px 24px;flex-wrap:wrap;font-size:.82em;margin-top:1.3em}aside a:after{content:' ↗'}article{border-left:4px solid #d96440;padding:10px 20px;background:#f1efe6;margin:1em 0 .25em}pre{background:#123640;color:#ecf3ed;padding:1.1em;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font: .82em/1.55 monospace;margin:.6em 0}table{width:100%;border-collapse:collapse;font-size:.9em}td,th{text-align:left;padding:.48em .65em;border-bottom:1px solid #ced7d0}th{background:#dfece7}td:first-child{font-weight:600;color:#19645e}details{margin:.6em 0}summary{cursor:pointer;color:#166362}em{font-style:normal;color:#bb4c29}section{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}.math{font:italic 1.3em/1.7 Georgia,serif;text-align:center;padding:14px 4px;background:#e7efeb;margin:.5em 0}.chain,.fork{display:flex;justify-content:center;align-items:stretch;margin:1em auto;gap:1.6em}.chain b,.fork b,.root{position:relative;flex:1;background:#deebe5;text-align:center;padding:.72em .35em;border-radius:6px;font-size:.92em}.chain b+b:before{content:'→';position:absolute;left:-1.47em;color:#bb4c29}.root{margin:auto;width:52%;background:#16464a;color:white}.down{text-align:center;color:#bc4d2b;line-height:1.3}.fork{gap:16px;position:relative;margin:30px auto 10px}.fork:before{content:'';position:absolute;top:-16px;left:calc((100% - 32px)/6);right:calc((100% - 32px)/6);border-top:1px solid #597e78}.fork b:before,.fork:after{content:'';position:absolute;top:-16px;left:50%;height:16px;border-left:1px solid #597e78}.fork:after{top:-30px;height:14px}.toc{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toc button{text-align:left;padding:14px}.push{margin-left:auto}.tabs{display:flex;flex-wrap:wrap;gap:6px;font-size:.83em;margin:10px 0}.hero{display:flex;flex-direction:column;gap:22px}.hero p{color:#47716e}.hero button{align-self:flex-start;background:#15454a;color:white}.hero strong{font:italic 1.1em Georgia;color:#c45834}#count{font:16px monospace}button:disabled{opacity:.32}input{accent-color:#17675f;width:50%}
 @media(max-width:750px){section,.toc{grid-template-columns:1fr}.chain{display:grid;gap:4px}.chain b+b:before{display:none}.fork{gap:5px;font-size:14px}.fork:before{left:16%;right:16%}header,footer{gap:6px;font-size:13px;padding:10px 3vw}header b{font-size:18px}button,select{padding:6px}.toc button{max-width:none}.root{width:85%}main{width:92%;padding:80px 0 100px}td,th{padding:6px 4px;font-size:14px}.hint{display:none}.math{font-size:1.04em}header button{max-width:22vw}}
 @media print{header,footer,button,select{display:none}main{padding:0;display:block;width:100%}.printpage{break-before:page}body{font-size:14px}}
-</style>
+section>*{min-width:0}td,th{overflow-wrap:anywhere}td:first-child{max-width:37vw}main{justify-content:safe center}body{font-size:clamp(17px,min(1.53vw,2.52vh),24px)}@media(max-width:750px){td:first-child{max-width:34vw}.chain b+b:before{display:block;content:"↓";top:-1.4em;left:49%}.chain{gap:1.55em}} .outline{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:.8em}.outline a{display:block;padding:5px}.outline details{margin:4px 0}.outline summary{font-weight:bold}.outline summary:after{content:"　展开小节";color:#915039;font-weight:400;font-size:.8em}body{overflow-wrap:anywhere}@media(max-width:750px){.outline{display:block}} </style>
 <header><b>MathEcon</b><select id="nav" class="push" aria-label="章节目录"></select><button id="full">全屏</button></header><main id="view"></main><footer><div id="bar"></div><button id="toc">目录</button><span id="count"></span><span class="push hint">← → 翻页　·　F 全屏</span><button id="prev">← 上页</button><button id="next">下页 →</button></footer>
 <script>
 const $=s=>document.getElementById(s),titles=['首页','Agent 的基本组成','我们的工作重点','实证论文生产流程','RAG 文献知识库','Writing Style','数学知识结构库','Lean 形式化证明','阶段性成果'],P=[],add=(c,t,h,l=[])=>P.push([c,t,h,l]),tbl=s=>'<table>'+s.split('|').map((r,i)=>'<tr>'+r.split('/').map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>',flow=s=>'<div class="chain">'+s.split('|').map(x=>'<b>'+x+'</b>').join('')+'</div>',tree=(a,b,c)=>'<div class="root">'+a+'</div><div class="down">↓</div><div class="root">'+b+'</div><div class="fork">'+c.split('|').map(x=>'<b>'+x+'</b>').join('')+'</div>',math=s=>'<div class="math">'+s+'</div>',note=s=>'<article>'+s+'</article>',code=s=>'<pre>'+s+'</pre>',more=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>'
-add(0,'','<div class="hero"><small>MATHECON　 /　 研究组专题分享　　2026.12</small><h1>人工智能辅助经济学研究<br><em>工作流与知识库建设</em></h1><p><strong>Ⅰ</strong>　用 Codex 组织一篇实证论文的生产<br><strong>Ⅱ</strong>　从文献检索、个性化写作到数学形式化证明</p><button onclick="go(1)">查看八章目录　→</button></div>')
+add(0,'','<div class="hero"><small>MATHECON　 /　 研究组专题分享　　2026.12　 V2.0</small><h1>人工智能辅助经济学研究<br><em>工作流与知识库建设</em></h1><p><strong>Ⅰ</strong>　用 Codex 组织一篇实证论文的生产<br><strong>Ⅱ</strong>　从文献检索、个性化写作到数学形式化证明</p><button onclick="go(1)">查看八章目录　→</button></div>')
 add(0,'汇报目录','')
 add(1,'Agent 的基本组成',tbl('组成/在企业面板数据研究中的作用|模型 Model/识别研究目标，决定先查主键还是先核对字段|规则 Instructions/原始表只读，禁止默认删除重复观测|工具 Tools/读取文件，调用 Python、Stata 或数据库|专业知识 Knowledge/查阅数据库字典、变量定义和计量文献|状态与记忆 State/记录已检查的表、运行版本和待决问题|运行环境 Runtime/调度工具，把执行结果交回模型并控制停止条件'))
 add(1,'一次合并失败，Agent 怎样继续？',flow('理解目标|选择工具|执行程序|检查反馈')+tbl('反馈/下一步行动|企业代码类型不一致/检查前导零和编码规则，统一格式后重新检查|企业年份出现重复/按报表类型分组，区分母公司与合并报表|研究方案未指定报表口径/列出两种口径的覆盖范围，交研究者决定|检查通过/保存脚本、合并匹配记录及版本信息')+note('Agent Loop 的关键在于反馈。技术错误可以重新规划和执行，影响研究对象的选择需要研究者判断。'))
@@ -62,7 +62,7 @@ add(5,'Codex 与本地模型如何分工？','<small>研究方案　/　尚未�
 add(5,'LoRA 如何减少训练参数？',math('W = W₀ + (α/r) BA')+'<p>冻结 d × k 的基础权重 W₀，训练 d × r 的 B 和 r × k 的 A。更新矩阵的秩至多为 r。低秩适配限制了更新空间，实际收益需要实验比较。</p><label>调节秩 r　·　单个 4096 × 4096 矩阵</label><p><input type=range min=1 max=8 value=4 oninput="let r=2**this.value;this.nextElementSibling.textContent=\'r = \'+r+\'　\'+(8192*r).toLocaleString()+\' 个参数　占 \'+(r/2048*100).toFixed(3)+\'%\'"> <output>r = 16　131,072 个参数　占 0.781%</output></p>'+note('QLoRA 进一步量化冻结的基础权重以降低内存需求。实际训练还需激活值、优化器和缓存空间。不同适配器要与对应的模型结构及版本兼容。'),[['LoRA 原论文','https://arxiv.org/abs/2106.09685'],['QLoRA 原论文','https://arxiv.org/abs/2305.14314'],['微软 LoRA 实现','https://github.com/microsoft/LoRA']])
 add(5,'怎样判断微调有没有额外价值？',tbl('组别/同一基础模型下的实验条件|A 基线/只提供研究材料和任务|B 检索/增加同章节写作样本|C 微调/加载风格适配器|D 联合/同时使用检索样本和适配器')+'<p>按文章划分训练集与测试集，另设全新主题。先检查内容正确性，再盲评通用写作质量、个人风格、原文复用和修改成本。</p>'+math('P(i ≻ j) = exp(θᵢ) / [exp(θᵢ) + exp(θⱼ)]')+'<p>Bradley–Terry 模型通过成对选择估计相对偏好。风格得分不能抵消数学错误。</p>')
 add(6,'相似的公式，表达同一个命题吗？',math('β̂ = (XᵀX)⁻¹XᵀY　　θ̂ = (ZᵀZ)⁻¹Zᵀw')+'<p>两式具有相同运算结构。是否代表同一种经济学估计，还要看变量的定义、维度和秩条件。</p>'+math('E(u | Z) = 0　　与　　E(Zu) = 0')+'<p>在 u 与 Zu 可积时，前者可推出后者。反向一般不成立。</p>'+more('展开反例','<p>令 Z 等概率取 −1、1，u 恒为 1。此时 E(Zu)=0，但 E(u | Z)=1。符号高度相似的条件有不同的信息含量。</p>')+note('数学知识库需要保存算子、变量定义、条件范围和推导方向，并保留对应的原文证据。'))
-add(6,'数学公式从图片到可复核对象',flow('定位与裁剪|转写候选|解析结构|对照原文')+tbl('数字版论文裁剪样本/逐式复核通过/严格结构匹配|RapidLaTeXOCR/1 of 12/1 of 12|Nougat-LaTeX/10 of 12/2 of 12')+'<p>逐式复核允许约定的排版差异，严格匹配比较规范化后的 MathML 结构。若一种统计量名称的字重也须一致，Nougat 的通过数会降到 9。</p>'+note('样本来自两篇论文，参考转写未经第二名研究者独立复核。实验未覆盖整页定位和扫描件。两模型在同一题上都曾出错，转写仍需回查。'),[['RapidLaTeXOCR','https://github.com/RapidAI/RapidLaTeXOCR'],['Nougat-LaTeX 权重','https://huggingface.co/Norm/nougat-latex-base']])
+add(6,'数学公式从图片到可复核对象',flow('定位与裁剪|转写候选|解析结构|对照原文')+tbl('数字版论文裁剪样本/逐式复核通过/严格结构匹配|RapidLaTeXOCR/1／12/1／12|Nougat-LaTeX/10／12/2／12')+'<p>逐式复核允许约定的排版差异，严格匹配比较规范化后的 MathML 结构。若一种统计量名称的字重也须一致，Nougat 的通过数会降到 9。</p>'+note('样本来自两篇论文，参考转写未经第二名研究者独立复核。实验未覆盖整页定位和扫描件。两模型在同一题上都曾出错，转写仍需回查。'),[['RapidLaTeXOCR','https://github.com/RapidAI/RapidLaTeXOCR'],['Nougat-LaTeX 权重','https://huggingface.co/Norm/nougat-latex-base']])
 add(6,'一个公式，五种表示',math('β̂ = (XᵀX)⁻¹XᵀY')+tbl('表示/可回答的问题|LaTeX/原文如何排版和编辑？|MathML 与表达式树/转置、乘积、求逆按什么顺序组合？|JSON 与关系数据/定义来自哪里？哪些条件保证逆矩阵存在？|语义向量/有哪些相似研究对象值得进一步比较？|Lean 命题/指定假设下，某条结论是否已有机器可查的证明？')+note('若 X 为 n × k 且 n ≠ k，把 XᵀX 误识为 XX 会触发维度错误。即使维度相容，也要检查满列秩。不同表示按需要建立，尚未全库自动转换。'),[['MathML 规范','https://www.w3.org/TR/mathml-core/']])
 add(6,'定理直接要求什么？引理补充了什么？',tree('结论 T','直接使用的充分条件组合','条件 A₁|条件 A₂|条件 A₃')+math('B₁ ∧ B₂ ⇒ A₃')+'<p>若已有 A₃，可以直接应用定理。若难以核验 A₃，可以用引理给出的 B₁ 和 B₂ 代替这一步。把五项全列成直接条件会误述原文。</p>'+note('Hansen（1982）案例　查询定理 2.2 时先列出原文条件，再把引理 2.3 标为验证其中一项的可选路径。')+more('本体 0.2 的对象与关系','<p>定理、引理、编号假设、行内条件、定义、公式、符号约定、注释、解释和证明说明。requires 表示直接条件，can_verify 标记可选验证路径，evidence 关联原文页码、坐标和版本。</p>'))
 add(7,'从表达式合法到证明成立',math('A, B ∈ ℝⁿˣⁿ　　AB ≟ BA')+'<p>两边维度相同，一般矩阵乘法却不交换。Lean 将变量、条件、结论和证明写成可检查的声明，由内核核对证明。</p>'+code(`import Mathlib
@@ -77,8 +77,156 @@ add(7,'Hansen 教材第 14.2 条：严格平稳性','<p>若 X 是严格平稳过
 theorem causal_shift (φ : (ℕ → E) → F) (k : ℤ) :
     shift k ∘ causal φ = causal φ ∘ shift k := by`)+'<p>先平移再取历史，与先取历史再平移在每个滞后 j 上都得到同一观测。结合可测性和平移不变的路径分布，才能推出结论。</p>'+note('这里是 Bruce Hansen 教材，编号与 Lars Peter Hansen（1982）的 GMM 论文分开。原文条件和形式化命题仍需逐项对照。'),[['Lean Hansen Econometrics','https://github.com/mostlyharmfuleconometrics/lean-hansen-econometrics'],['Stat-Lean','https://github.com/StatLean/Stat-Lean'],['StatsMLlib','https://github.com/Lean-MoDS/StatsMLlib']])
 add(8,'阶段性成果',tbl('方向/已取得的成果/验证范围|RAG 文献库/Zotero、全文与向量索引、增量更新、MCP/本地检索可用，引用须回查原页|Writing Style/风格检索、微调与偏好评价的对照设计/独立系统尚未训练|数学知识结构库/数学对象本体、公式识别、维度与概率规则/部分论文与算例验证，条件仍需人工核对|Lean 证明库/教材 14.2 的独立验证，平移引理本机复验/完整 Mac 模块与主库集成尚未完成')+more('查看 Lean 验证口径','<p>Linux Lean 4.35 已有实值接口和向量路径分布版本的独立记录。Mac Lean 4.29 与 4.36 复验的是抽取的平移引理。有限维扩展仍是待编译草稿。</p>'))
+// Expanded seminar sections
+const added=(anchor,rows)=>{const i=P.findIndex(x=>x[1]===anchor);if(i<0)throw Error(anchor);P.splice(i+1,0,...rows.map(([t,h,l=[]])=>[P[i][0],t,h,l]))}
+const block=(t,s)=>'<h3>'+t+'</h3><p>'+s+'</p>', pair=(a,b)=>'<section><div>'+a+'</div><div>'+b+'</div></section>'
+added('Agent 的基本组成',[
+['同一个模型，怎样分工？',tbl('实证分析 Agent/具体配置|Model/GPT、Qwen 等具备任务推理能力的模型|Instructions/模型清单、变量口径、标准误与结果报告规范|Tools/Stata、Python、R、文件系统与获准的数据接口|Knowledge/计量经济学教材、原始文献、数据库字典|Memory/已确认的研究设计、模型版本和历史回归结果|Runtime/Codex 等提供环境交互与工具反馈的平台')+note('多个角色可以共用同一基础模型。各自的任务上下文、专业规则、输入材料和可调用工具决定了实际分工。')]])
+added('一次合并失败，Agent 怎样继续？',[
+['Agent Loop：从发现文件到任务验收',tbl('轮次/动作/反馈或产物|1–2/检查项目目录，读取三份财务表的表头/企业代码名称不一致|3–4/统一标识，依据字典核对编码长度/发现并处理前导零缺失|5–6/尝试合并，按报表类型追查重复记录/母公司和合并报表同时存在|7/查阅研究方案，未规定时提交研究者/确认使用合并报表|8/按确认口径重新合并/检查主键、匹配比例及样本变化|9/交付数据、脚本、日志和异常清单/总控按预定条件验收')+note('自主执行包括任务理解、规划、选工具、运行、观察、调整和验收。连续失败时保留错误现场，避免无限重试。')]])
+added('如何建立Agent',[
+['建立 Agent 的六个步骤',flow('连接模型|定义职责|注册工具')+flow('建立反馈循环|创建实例|启动任务')+tbl('配置项/在上一页代码中的含义|read_text/读取角色说明，形成工作规范|Agent()/组合模型、规则和工具，创建执行实例|model 与 instructions/指定大语言模型，传入本次要遵守的指令|tools/注册已实现且获准使用的操作|Runner.run()/把任务交给运行环境，启动执行循环')+'<p>完整实现还要处理工具参数、返回值、上下文、并发、状态保存、错误恢复和权限管理。</p>'],
+['工具函数与研究脚本有什么区别？',pair(code(`import pandas as pd
+
+def inspect_data(file_path):
+    df = pd.read_csv(file_path)
+    return {
+        "rows": len(df),
+        "columns": list(df.columns),
+        "missing": df.isna().sum().to_dict()
+    }`),block('注册工具','把函数提供给运行框架，模型可以请求读取指定文件的行数、字段与缺失值。')+block('动态生成脚本','如果环境允许执行 Python，模型也能按任务现场编写类似程序。两种方式都需要访问文件的权限和相应依赖。'))+note('在 Codex 中，我们可以直接委派任务，或在 AGENTS.md 约定长期分工。角色文件须由平台读取，子 Agent 是否启动以实际任务记录为准。')]])
+added('我们应该提前写好脚本吗？',[
+['同一任务的三种执行深度',block('目标导向','“请检查企业财务数据、构造研究变量并交付可回归的面板。”Agent 选择 Python、Stata 或 R，检查字段、设计合并方案、诊断异常。未明确的研究选择交回研究者。')+block('方法约束','“用 Stata，以 firm_id、year 为主键，采用合并报表，按字典构造变量。对预先指定的连续变量做 1% 和 99% 双侧缩尾，记录各步样本变化。”')+block('固定脚本','“执行已审核的复现入口并对照上轮日志。异常时报告首次失败位置。”')+code(`do "01_import.do"
+do "02_merge.do"
+do "03_clean.do"
+do "04_variables.do"
+do "05_validation.do"`)]])
+added('研究过程本身也是上下文',[
+['如何把一次判断保留下来？',flow('我们演示|AI 复述与质疑|用反例检验|确认后复用')+block('保留判断过程','留下字段说明、修改前后的样本、被排除的方案和理由。个人笔记或研究日志只有经授权提供给模型，才会成为本轮上下文。')+block('让 AI 复现方法','请它说明在哪些情况下该规则不适用，再分别用缺失值、真实零值和重复企业年份测试。人工确认后写进规则和脚本。')+note('可以积累清洗、变量构造、描述统计、固定效应、工具变量、事件研究、稳健性检验、表格导出和独立审查程序。复用前核对新研究的适用条件。')]])
+added('什么值得长期保留？',[
+['我们的七项研究职责',tbl('研究工作/需要我们明确的内容|研究问题/理论机制、可检验假说和研究贡献|任务拆解/每项工作从何处开始，依赖哪些先前结果|角色设计/哪些材料可读，哪些目录可写，谁独立审查|研究规范/口径、样本、识别假设、推断与写作要求|任务交接/输入、输出、文件版本、验收标准|质量控制/哪些判断由人工完成，何时暂停与返修|经验积累/将有效方法保留为决策记录、规则、脚本和 Skill')]])
+added('企业债务融资与投资：谁负责什么？',[
+['分工之前，先确定研究设计',tbl('项目/企业金融教学案例|研究对象与数据/中国上市公司，企业年度面板|被解释变量/企业投资率|核心解释变量/期末有息债务率|控制变量/企业规模、盈利能力、经营现金流等|基准方法/企业与年份双向固定效应|统计推断/企业层面聚类标准误')+note('期末有息负债率衡量存量结构，当期新增借款衡量融资流入，债务融资净额还要扣除还本。三者改变了研究问题、所需字段和解释范围。本例选第一种。')]])
+added('在 Codex 中拆分一篇论文',[
+['如何启动协作并核对真实分工？',code(`请作为总控，先为文献、数据和理论分别创建子 Agent。
+文献组查变量定义及原始出处；数据组查字段和覆盖期；
+理论组列出可能的反向因果机制和识别条件。
+三组分别提交文件，列出冲突和未决事项。
+待我确认变量与识别方案后，再交给估计 Agent。
+归档后另派审查者独立复跑。请汇总各组任务与执行结果。`)+block('实际启动条件','在 Codex 提交任务，由主 Agent 读取适用的规则，向子任务提供具体材料和工具。核查是否真的出现子任务、各自的执行记录和独立结果。')+note('自然语言适合临时分工。长期项目把规范固定在项目根目录，按角色引用对应文件。无需另写 Python 启动器。')],
+['AGENTS.md 负责什么？',code(`# 项目总控
+按任务依赖创建独立子 Agent。重大研究决策由研究者确认。
+每次委派都指定输入版本、输出路径及验收条件。
+原始数据只读，禁止编造文献、回归系数和显著性。
+保留复现程序、所有模型设定及运行日志，包括失败记录。
+独立任务可并行执行，严禁同时覆盖同一正式文件。
+核对各项交付物。若验收失败，登记问题、退回责任环节。
+
+# 分工 · 委派时要求对应角色读取以下文件
+agents/collection.md    搜集       agents/processing.md   处理
+agents/estimation.md    估计       agents/analysis.md     分析
+agents/writing.md       写作       agents/archive.md      归档
+agents/review.md        独立审查`)+note('全局规则约定共同边界。专属文件写入各自的工作范围、方法和交接条件。')],
+['角色规则示例 · agents/processing.md',code(`# Data Processing Agent
+职责：清洗、合并企业面板并构造研究变量。
+输入：data/raw/、research/variable_definitions.md、
+      research/sample_selection.md
+
+1. 检查企业标识、年份、重复观测及缺失值。
+2. 依据口径合并各来源，报告双方未匹配记录。
+3. 按确定的研究设计构造变量，登记每一步样本变化。
+4. 自行编写并运行脚本，不覆盖原始数据。
+5. 不擅自改变变量定义和筛选条件，冲突时报告影响范围。
+
+输出：data/processed/panel_clean.dta
+      scripts/01_clean.do
+      reports/data_quality_report.md`)]])
+const stage=(n,name,input,work,files,test)=>[n+'　'+name,block('Input　输入',input)+block('Responsibility　工作职责',work)+tbl('Output　交付文件/用途|'+files)+note('验收　'+test)]
+added('七个环节如何交接？',[
+stage('01','数据搜集 · Data Collection','研究计划、时间区间、变量需求、参考文献及获准访问的数据源。','核对数据库定义与报表口径，获取原始财务数据，记录来源、版本、日期和覆盖期。','balance_sheet.csv · cashflow.csv/资产负债表、现金流量表|income.csv · firm_info.csv/利润表、企业基本信息|data_dictionary.xlsx/原始字段与单位|data_sources.md · collection_report.md/来源、覆盖与缺失情况','原件不变，企业、年份和报表类型明确，缺项单列。'),
+stage('02','数据处理 · Data Processing','原表、数据字典、已确认的样本筛选和变量构造方案。','核查主键，依次合并、筛选、处理缺失与异常、构造变量，记录样本变化。','panel_clean.dta/最终企业面板|01_clean.do · 02_variables.do/清洗及构造程序|variable_definitions.md/最终经济定义|sample_selection.csv · data_quality_report.md/逐步样本量和异常记录','企业年份唯一，变量可复算，报表和样本选择有依据。'),
+['02　变量定义与 Stata 实现',tbl('变量/分子或变换/分母|Investment/资本支出/上期总资产|Debt/有息负债/当期总资产|Size/当期总资产的自然对数/—|Cashflow/经营活动现金流/上期总资产')+code(`* 在匹配样本与报表口径确认后
+isid firm_id year
+xtset firm_id year
+gen investment = capex/L.total_assets if L.total_assets>0 & L.total_assets<.
+gen debt = interest_debt/total_assets if total_assets>0 & total_assets<.
+gen size = ln(total_assets) if total_assets>0 & total_assets<.
+gen cashflow = operating_cf/L.total_assets if L.total_assets>0 & L.total_assets<.`)+ '<p>面板时间算子按年份寻找上期。年份中断时不能直接取上一行充当滞后值。</p>'],
+stage('03','编程与回归估计 · Estimation','清洗后的面板、研究假说、变量字典、确定的模型、固定效应及标准误。','执行描述统计、基准回归、预设稳健性检验、内生性诊断、机制与异质性分析。保留失败记录。','03_descriptive.do · 04_baseline.do · 05_robustness.do/分步程序|baseline.ster · baseline_sample.dta/估计对象与实际样本|baseline.log/完整运行记录|regression_results.csv · baseline.tex/结构化结果和论文表格','每一列都能追踪到数据版本、程序和模型编号。不得以显著性为筛选目标。'),
+['03　可复查的基准回归',math('Investmentᵢₜ = α + β Debtᵢₜ + γ′Xᵢₜ + μᵢ + λₜ + εᵢₜ')+code(`version 18
+clear all
+set more off
+log using "logs/baseline.log", replace text
+use "data/processed/panel_clean.dta", clear
+isid firm_id year
+xtset firm_id year
+summarize investment debt size roa cashflow
+xtreg investment debt size roa cashflow i.year, fe vce(cluster firm_id)
+gen sample_baseline = e(sample)
+estimates save "results/models/baseline.ster", replace
+keep firm_id year sample_baseline
+save "results/models/baseline_sample.dta", replace
+log close`)+ '<p>在独立运行目录中执行。μᵢ、λₜ 分别控制企业与年份效应，Xᵢₜ 为控制变量。表格导出另行执行。</p>'],
+stage('04','实证结果分析 · Result Analysis','真实估计结果、研究假说、模型设定、样本、变量定义和已有文献。','核对方向与量级、标准误与置信区间，比较规格和样本，检查识别假设，解释与已有研究的差异。','baseline_analysis.md · economic_magnitude.md/统计精度和经济量级|robustness_summary.md · identification_review.md/稳健性与识别边界|literature_comparison.md · open_questions.md/对照文献、替代解释、待核问题','分清拟合关联和因果效应，用原始量纲复核计算。')])
+
+added('从估计结果到经济解释',[
+stage('05','论文写作 · Academic Writing','研究问题与理论框架、已核实引文、变量和模型、回归表和解释、目标期刊及表达要求。','撰写引言和贡献、综述、假说、数据说明、识别策略、结果与局限。统一记号、表注、引用和表达。','main.tex · introduction.tex/主文件和引言|literature.tex · model.tex/文献、理论和模型|results.tex · conclusion.tex/实证分析和研究边界|references.bib · manuscript.pdf/参考文献与完整论文','数字逐项定位到模型编号，每条引文能返回原文。'),
+['05　复杂论文怎样并行写作？',tree('写作负责人 · 统一提纲与变量记号','分发同一版本的研究材料','文献综述<br>论点与原文|理论模型<br>假说与识别|实证结果<br>表格与解释')+'<div class="down">↓</div><div class="root">语言与风格 Agent · 整合校对</div>'+note('整合时检查同一变量在理论、数据和表注中的含义是否一致。期末债务率不能在结论中改写成新增债务融资流入。')],
+stage('06','项目归档 · Project Archiving','各环节的数据、代码、估计结果、正文、日志及决策记录。','统一命名，核对代码与结果的对应关系，冻结审查版本。返修后生成最终归档，按授权范围准备复现材料。','README.md · master.do/运行指南与复现入口|PROJECT_STATUS.md · HANDOFF.md/进度、交接及未决事项|DECISIONS.md · CHANGELOG.md/研究判断和修改历史|manifest.json/文件、版本和依赖关系','隔离目录可按说明复跑。受限数据提供合法获取说明。'),
+['06　项目目录如何组织？',tbl('目录/内容与交接边界|research/计划、理论假说、模型清单及变量字典|data → raw、interim、processed/原件只读，保留中间结果和最终研究样本|scripts/清洗、生成变量、估计和导出程序|results → models、tables、figures/模型对象、表格、图形与样本标记|manuscript/正文、参考文献和排版文件|workflow、logs/任务交接、状态和执行日志|review、archive/问题清单、独立复现结果与各轮冻结版本')+note('同一表格、数据和代码应属于同一个运行版本。保留旧版，便于区分数据变化与处理方法变化。')],
+stage('07','独立审查 · Independent Review','冻结论文、复现材料及原始研究设计。审查者独立判断，正式文件保持只读。','在隔离目录重跑，逐项检查数字、理论、引文与研究结论。区分事实错误、理论争议和表达建议。','review_report.md/问题位置、证据和影响|replication_report.md/复现环境、失败步骤与数值差异|issues.json · revision_plan.md/编号、责任环节、优先级和复验办法','由研究者裁定，返修后再次核对，保留尚未解决的争议。'),
+['07　独立审查如何分工？',tbl('审查方向/必须核查的证据|数据/筛选、重复键、缺失值、变量计算|代码/从头执行能否复现数值和样本|计量/模型假设、标准误、固定效应与识别|理论/假设是否足以支持公式推导和结论|文献/引文是否真实且支持对应观点|结果/正文、表格与实际估计值能否逐项对照|写作/因果措辞、论证范围和局限性|归档/文件版本、依赖和复现入口是否完整')],
+['交接记录与任务依赖',pair(code(JSON.stringify({task_id:'TASK-002',agent:'data_processing',status:'completed',inputs:['balance_sheet.csv','cashflow.csv'],outputs:['panel_clean.dta','data_quality_report.md'],checks:{unique_firm_year:true,variables_verified:true,sample_changes_recorded:true},unresolved_issues:[],next_task:'TASK-003'},null,2)),block('文件承载研究成果','提交数据、脚本和日志。只保存“已完成”无法复核实际研究结果。')+block('JSON 承载状态','总控按记录检查文件、样本与验收条件，再分派下一个任务。条件不足时记录原因并暂停受影响的任务。'))],
+['并行与串行如何安排？',tree('研究者确认研究计划','相互独立的前期任务','文献搜集<br>↓<br>文献综述|数据搜集<br>↓<br>数据处理|理论模型<br>↓<br>识别策略')+flow('数据与模型确认|实证估计|结果分析')+flow('综述与分析汇合|论文整合|独立审查')+note('不同数据库检查、预先指定的多组回归、分章节写作和各类审查可并行。锁定输入版本，各自写入独立目录，正式成果由总控统一合并。')],
+['审查问题怎样退回责任环节？',tbl('编号/模拟问题/优先级与责任人/需要重新执行|R001/企业年份重复/严重 · 数据处理/重建面板及全部下游任务|R002/标准误与正文不符/严重 · 编程/核对模型，必要时重估并更新结果|R003/经济显著性换算错误/重要 · 分析/重算、改正文并复核|R004/原文不支持主张/重要 · 写作/追查原文并修订论证|R005/表注格式不统一/一般 · 写作/排版后复查')+note('原始数据变更从处理环节开始，变量定义变更从构造环节开始。每次修订追踪到受影响的表、正文、归档与复验记录。')]])
+added('RAG 如何为回答提供依据？',[
+['为什么要维护个人文献库？',tbl('研究难点/相应的处理方式|知识覆盖与时效/持续加入专业论文、教材和手册|引用可靠性/保存作者、年份、版本及页内证据|上下文限制/按问题选取片段，并补回相关上下文|长期积累/通过统一书目与索引跨项目复用|模型迁移/文献与索引独立维护，更换生成模型时继续调用')+flow('普通问答|模型已有信息|生成回答')+flow('检索增强|外部证据|模型综合|核验出处')],
+['个人知识库的四个建设方向',tbl('方向/解决的问题/主要表示|RAG 文献库/相关研究在哪里，原文说了什么？/论文、文本块、向量|Writing Style/如何保留个人论证与表达习惯？/范例、风格档案、适配器|数学结构库/结论依赖什么定义与条件？/表达式树、类型、关系图|Lean 证明库/给定假设能否推出目标？/形式化声明、依赖与证明')+note('各系统可以独立维护。来源标识把原文和数学对象关联起来，写作范例与事实依据分别管理。')],
+['RAG 的两条流程',block('A　文献入库与索引构建','文献更新时处理，已有内容可复用。')+flow('Zotero 附件|文本与 OCR|切分与向量化|索引')+block('B　查询与回答','提问时选择相应工具，按语义、关键词及已有公式条件检索。')+flow('研究问题|MCP 工具|融合与筛选|原文与回答')+note('令文献片段集合为 D = {d₁,…,dₙ}，s(q,dᵢ) 表示相关性。取排名前 k 的片段交给生成模型，再核对每个论断与原文的对应关系。')]])
+added('文献入库：从 Zotero 到文本块',[
+['Zotero：确定正式文献入口',flow('建立研究分类|导入 PDF|校对书目|测试本地读取')+block('组织方式','教材与手册、理论研究、方法研究、实证研究。另按主题区分随机过程与极限理论、参数识别与部分识别、极值估计、GMM、工具变量、时间序列、面板数据、渐近效率、弱识别与稳健推断。')+block('出处与版本','保留标题、作者、年份、期刊、DOI、作者关键词和研究主题。Zotero 条目键定位书目，附件键定位文件，SHA-256 检查具体 PDF 版本。')+note('启用本地 API，配置 Zotero MCP 或访问程序。用一条已知书目核对附件能否打开、检索结果能否跳回正确页面。')],
+['PDF 解析与 OCR 如何衔接？',tbl('页面类型/处理方法|数字版/优先提取已有文字层，保留页面布局|扫描版/页面转图，尝试光学字符识别|混合页面/分别保留文字、图片、表格和原始位置|数学公式/单独裁剪转写，复核上下标、分式、积分、矩阵和修饰符')+flow('提取原生文字|检查稀疏页|必要时补识别|保存记录')+note('当前英文处理程序优先复用已核对的补录文本。其他页面去掉首尾空白后少于 150 字符时尝试 OCR，仅在候选更长时替换检索文本。原 PDF 保留，长度不保证准确。')],
+['Chunking：切分边界影响检索',tbl('切分方法/保留的信息与局限|固定长度/实现简单，可能截断论证|相邻重叠/减少边界损失，存在重复|自然段与章节/保留局部语义与篇章层次|语义切分/按话题变化划分，依赖解析质量|数学对象/按定义、假设、定理和证明关联，适合跨页证据')+code(`{"document_id":"Hansen1982","page":9,"chunk_id":2,
+ "text":"…","source":"Zotero","document_hash":"…"}`)+ '<p>当前按页切分，每块最多 384 tokens，相邻重叠 48。进一步定位需保留章节、定理编号、原图坐标和证明位置。</p>']])
+added('Qwen 如何把问题与论文放到一起？',[
+['Embedding 与生成模型分别做什么？',math('vᵢ = fθ(xᵢ) ∈ ℝᵈ　　v<sub>q</sub> = fθ(q)')+tbl('维度/Embedding 模型/生成模型|输入/文献片段或研究问题/问题、指令和证据|输出/数值向量/文字、分析和程序|任务/表示与相似度检索/理解、推理、组织回答|示例/Qwen3-Embedding-4B/通过 Codex 等调用的语言模型')+note('首次对全部文本编码，新增或修改时处理变化部分。重复读取直接使用缓存。问题向量和文献向量必须在兼容空间中，维度相同不保证语义坐标一致。')],
+['NPZ 为什么能直接完成检索？',math('V = [v₁ᵀ ; v₂ᵀ ; … ; vₙᵀ] ∈ ℝᴺˣᵈ　　s = V v<sub>q</sub>')+'<p>每行对应一个文献向量。问题和文献均单位化时，点积就是余弦相似度。矩阵与向量相乘，得到 N 个相关性分数。</p>'+block('Qdrant 中的一个数据点','Point ID 唯一标识该条记录，Vector 保存向量，Payload 保存文献标识、页码和来源等字段。可按元数据过滤候选，再比较相似度。')+note('Zotero 保存原件，SQLite 维护文本与模型缓存，NPZ 是当前主索引，Qdrant Local 是可重建的查询副本，JSON 用于对象交换。')]])
+added('混合检索与 MCP 调用',[
+['怎样融合不同检索结果？',tbl('检索方式/适合的问题|关键词/查 Hansen（1982）和定理编号 2.2|语义/用中文查英文论文中非紧参数空间的一致性|公式结构/在已标注的对象中约束算子与变量关系')+math('RRF(d) = ∑ⱼ 1 / (k + rⱼ(d))')+'<p>rⱼ(d) 是候选页在第 j 个列表的名次，k 为平滑常数。RRF 累加每个命中列表的贡献，无需直接相加不同尺度的原始分数。重排序模型则对候选内容再评价，与排名融合分开。</p>'],
+['MCP 如何连接 Codex 与本地服务？',flow('Codex|MCP Server|本地检索程序|知识库')+tbl('工具/功能|mathecon_status/服务状态与索引信息|mathecon_search/主库联合检索|mathecon_retrieve/文献与数学对象联合查询|mathecon_dimensions/数学维度检查|mathecon_latex_types/LaTeX 表达式类型分析|mathecon_matrix_rules/矩阵性质与规则|mathecon_tensor/张量运算|mathecon_probability/概率与条件期望规则')],
+['检索任务怎样验收？',note('在计量经济学知识库中查找 Hansen（1982）关于 GMM 强一致性的定理，分别列出原文位置、直接假设及相关验证引理。')+block('检查证据链','依次判断论文是否正确、页码是否精确、是否找到目标定理、条件是否完整、最终结论是否符合原文。遇到跨页陈述或附录证明时补齐上下文。')+block('当前运行方式','Qwen3-Embedding-4B 在 Mac mini 上使用 MPS 推理，向量维度为 2,560。用户登录后每 30 分钟核对文献变更，更新全文、向量缓存和查询副本。可通过 MCP 或本地接口调用。')]])
+
+added('写作语料库如何形成？',[
+['文献 RAG 与 Style RAG 各自检索什么？',tbl('维度/文献 RAG/Style RAG|目标/研究事实、理论依据/行文方式和个人偏好|对象/文献、定理、证据/写作样本、原稿和修订稿|筛选/问题相关性/作者、语言、章节、文体|交付/可定位的原文/段落示例和风格指令|评价/准确性和溯源/风格一致性与表达质量')+note('例　撰写英文 Introduction 时，先从相似的研究问题与论证结构中寻找范例。抽取如何提出问题和限定贡献，当前研究的数据与结论另行提供。')],
+['Style Profile 怎样刻画一个作者？',tbl('层次/提取特征|词汇/专业术语、修饰语和常用表达|句法/句子长度、从句结构、主被动选择|段落/主题句位置、段落长度、衔接方式|论证/研究问题、证据安排、推理顺序|篇章/引言、理论、实证和结论的组织|学术规范/引用、因果措辞、结论强度、研究局限')+note('同一作者的中英文、理论和实证段落分别取样。保存人工修改前后的差异，用“为何这样改”补充仅凭定稿难以还原的判断。')],
+['两条学习路线分别改变了什么？',block('上下文学习 · In-Context Learning','检索与本轮写作相似的段落，将样本、风格规则和研究内容一起交给生成模型。更换参考样本即可调整本次写法，模型参数保持原样。')+flow('筛选作者与章节|检索写作示例|加入当前上下文|生成文本')+block('参数微调 · Parameter-Efficient Fine-Tuning','把获得授权的初稿、人工修订和写作任务整理成训练样本，在兼容基础模型上优化适配参数。训练与推理分别进行，后续加载适配器复用。')+flow('整理训练样本|训练适配参数|加载适配器|生成文本')]])
+added('LoRA 如何减少训练参数？',[
+['低秩更新的数学结构',math('h = W₀x + (α/r) BAx')+math('W₀ ∈ ℝᵈˣᵏ　　B ∈ ℝᵈˣʳ　　A ∈ ℝʳˣᵏ')+'<p>先将 k 维输入映射到 r 维，再映射到 d 维。r 远小于 d 和 k 时，训练的参数从 dk 降至 r(d+k)。α/r 控制更新的缩放。</p>'+tbl('单个权重矩阵/参数数量|完整微调，d = k = 4096/16,777,216|LoRA，r = 16/131,072|占完整矩阵/0.78125%')+'<p>这一比例仅针对单个矩阵。全模型的训练量还取决于目标层和其他可训练参数。</p>'],
+['QLoRA 为什么能进一步节省内存？',tbl('方式/基础权重/训练对象/内存需求|完整微调/更新/全部或大量参数/较高|LoRA/冻结/低秩矩阵/较低|QLoRA/低位量化、冻结/低秩矩阵/进一步降低')+tbl('数值格式/单个权重理论存储量|FP32/4 字节|FP16 或 BF16/2 字节|INT8/1 字节|4-bit/0.5 字节')+note('量化会引入近似误差。还需计算缩放参数、激活值、缓存与优化器状态，不能由权重位宽直接推出训练设备需求。')],
+['多作者与多适配器如何管理？',flow('任务语言与章节|匹配基础模型|选择适配器|结合风格样本')+tbl('候选适配器/应用场景|A · 个人中文/中文研究报告与论文|B · 个人英文/英文引言和讨论|C · 理论论文/假设、命题与证明叙述|D · 实证论文/识别策略与估计结果|E · 授权作者样本/指定文体的表达实验')+note('组合多个适配器可能相互干扰。先在相同任务上单独比较，再评估组合对内容与风格的影响。此处为研究设计。')]])
+added('怎样判断微调有没有额外价值？',[
+['评价时把内容、质量与风格分开',tbl('维度/核验重点|内容正确性/事实、公式、理论逻辑、回归结果与原始引用|通用写作质量/逻辑性、清晰度、连贯性、简洁性及学术规范|个人风格/词汇偏好、句法习惯、段落、论证方式与整体一致性|复用风险与成本/原句复述、人工修改时间、修改比例、最终采用率')+note('成对盲评时隐去方案名称，按维度记录偏好。比较 A 与 B 看检索贡献，A 与 C 看微调贡献，B 与 D 看已有检索时微调的增量。')]])
+added('相似的公式，表达同一个命题吗？',[
+['一条 GMM 公式还需要哪些上下文？',math('θ̂ₙ ∈ arg min<sub>θ ∈ Θ</sub> gₙ(θ)ᵀ Wₙ gₙ(θ)')+math('gₙ(θ) = n⁻¹ ∑<sub>i=1</sub>ⁿ g(Zᵢ, θ)')+block('对象及运算','Θ 是怎样的参数空间？若 θ 有 p 个分量、矩条件有 q 个分量，权重矩阵就需要有 q 行 q 列。还要记录权重矩阵的性质。')+block('假设及结论','总体矩如何识别参数？样本矩用什么方式收敛？哪些条件用于一致性，哪些附加条件用于渐近正态性？必须返回定理核对，无法仅凭目标函数推出。')],
+['数学文献怎样变成可检索对象？',flow('原始 PDF|定位对象|转写公式|表达式解析')+flow('类型与结构检查|对照原文|存储对象|检索与关联')+note('公式识别、结构解析和部分规则检查已经分别开展实验。当前仍需人工对照坐标、上下文和数学条件，完整自动化流程尚未贯通。')]])
+added('一个公式，五种表示',[
+['OLS 的排版、运算结构与数据表示',code(String.raw`\widehat{\beta}=(X^\top X)^{-1} X^\top Y`)+pair('<div><div class="root">矩阵乘法</div><div class="down">↓</div>'+tbl('左子树/右子树|求逆/矩阵乘法|Xᵀ × X/Xᵀ × Y')+'</div>',code(JSON.stringify({id:'OLS_estimator',type:'formula',X:['n','k'],Y:['n'],conditions:['rank(X) = k'],output_shape:['k']},null,2).replace(/\[\s+"n",\s+"k"\s+\]/g,'["n","k"]').replace(/\s*\n\s*/g,'\n')))+'<p>LaTeX 保存排版，表达式树保存运算次序，结构化数据可以进一步关联来源、变量定义、维度和验证状态。</p>'],
+['数学知识本体 · 十类对象',tbl('类型/在知识库中的作用|Theorem · 定理/陈述适用范围与结论|Lemma · 引理/为证明或条件核验提供中间结果|Assumption · 编号假设/记录文献中独立编号的假设|Condition · 行内条件/提取命题内部的限制|Definition · 定义/规定数学对象含义|Formula · 公式/保留表达式和原文位置|Symbol Convention · 符号约定/限定局部符号含义|Remark · 注释/保存补充讨论|Explanation · 解释/区分说明与正式命题|Proof Note · 证明说明/记录证明出处或缺失范围')],
+['数学对象之间有哪些关系？',tbl('关系/解释|requires/定理直接采用的一组条件|can_verify/某个条件的可选验证路径|uses_definition/调用已有定义|explains/提供解释|weaker_than/有原文支持的单项条件强弱关系|evidence/版本、页码和页内证据|proof_availability/原文证明、附录或概要的可用范围')+note('本体 0.2 使用 JSON 类型图与 Schema。字段齐全只能说明结构符合约定，不能替代证明。')]])
+added('从表达式合法到证明成立',[
+['Lean 如何读一条定理？',code(`theorem example_add (a b : ℝ) :
+    a + b = b + a := by
+  exact add_comm a b`)+tbl('代码/数学含义|import Mathlib/导入项目所需的数学基础库|theorem example_add/声明并命名定理|(a b : ℝ)/任取两个实数|a + b = b + a/当前要证明的结论|by/开始提供证明|exact add_comm a b/使用已有加法交换律完成目标')+note('语言模型可以建议证明步骤。Lean 内核检查最终提供的证明是否具有目标命题要求的类型。')],
+['常用证明指令与形式化流程',tbl('指令/用途|rw/按等式重写目标或假设|have/建立中间命题|exact/直接给出当前目标的证明|apply/应用已知定理，将前提变成子目标|simp/根据简化规则化简|ring/验证适用的交换环恒等式|linarith/处理部分线性算术推理|funext/将函数相等转化为逐点相等')+flow('原文与定义|形式化命题|分解引理|编写证明')+flow('编译与公理检查|原文语义复核|归档声明及日志')],
+['计量经济学形式化的开发基础',tbl('资源/定位|Lean 4/语言、类型系统与证明内核|Mathlib/数学分析、线性代数、测度与概率等基础|Stat-Lean/统计学和随机过程形式化资源|StatsMLlib/统计学与机器学习资源|Lean Hansen Econometrics/教材定理的形式化主线')+flow('Lean 4|Mathlib|统计与数学资源|计量经济学命题')+note('这是理论复用关系。三个本地开源项目的工具链和依赖版本仍需分别核对，尚未全部集成。'),[['Lean 4','https://github.com/leanprover/lean4'],['Mathlib 文档','https://leanprover-community.github.io/mathlib4_docs/'],['Stat-Lean','https://github.com/StatLean/Stat-Lean'],['StatsMLlib','https://github.com/Lean-MoDS/StatsMLlib'],['Hansen 教材项目','https://github.com/mostlyharmfuleconometrics/lean-hansen-econometrics']]],
+['Hansen 教材项目的两条开发线','<p>纵向核查第 2–13 章的已有内容，横向从第 14 章时间序列扩展。教材编号以 Bruce Hansen 的 Econometrics 为准。</p>'+tbl('定理/内容/进度|14.1/独立同分布推出严格平稳性/待核验|14.2/可测因果变换保持严格平稳性/独立验证记录|14.2 扩展/有限维分布及向量化/代码草稿待编译|14.3/线性过程收敛及平稳性/待开发|14.4/独立同分布向量过程的平稳性与遍历性/待开发')]])
+added('Hansen 教材第 14.2 条：严格平稳性',[
+['平移与因果变换为什么可以交换？',math('(Sₖ x)ₜ = xₜ₊ₖ　　 (Tₕ x)ₜ = h(xₜ, xₜ₋₁, …)')+math('(Sₖ Tₕ x)ₜ = h(xₜ₊ₖ, xₜ₊ₖ₋₁, …) = (Tₕ Sₖ x)ₜ')+'<p>对每个滞后 j，两个下标分别为 (t+k)−j 与 (t−j)+k。整数等式说明两边传给 h 的历史序列逐项相同。</p>'+tbl('环境/核查范围|Linux · Lean 4.35/实值接口和向量路径分布版本有独立验证记录|Mac · Lean 4.29 与 4.36/抽取的 causal_shift 函数等式已通过|Mac 完整模块/扩展草稿待编译，主仓库集成尚未完成')]])
+
+const swap=P[40];P[40]=P[41];P[41]=swap
 const starts=titles.map((_,i)=>P.findIndex(x=>x[0]===i))
 P[1][2]='<div class="toc">'+titles.slice(1).map((t,i)=>'<button onclick="go('+starts[i+1]+')"><small>0'+(i+1)+'</small>　'+t+'</button>').join('')+'</div><p>Ⅰ　1–3 章　实证研究分工　　 Ⅱ　4–8 章　个人知识库与专业研究系统</p>'
+P[1][2]+='<div class="outline">'+titles.slice(1).map((t,i)=>more('0'+(i+1)+'　'+t+'　·　'+P.filter(x=>x[0]===i+1).length+' 页',P.map(([c,s],k)=>c===i+1?'<a href="#p'+(k+1)+'">'+(k+1)+'　'+s+'</a>':'').join(''))).join('')+'</div>'
 $('nav').innerHTML=P.map(([c,t],i)=>'<option value="'+i+'">'+(i+1)+'　'+(t||'首页')+'</option>').join('')
 let n=0
 function go(i){if(i>=0&&i<P.length)location.hash='p'+(i+1)}
