@@ -10,7 +10,6 @@ const $=s=>document.getElementById(s),titles=['首页','Agent 的基本组成','
 add(0,'','<div class="hero"><small>MATHECON　 /　 研究组专题分享　　2026.12</small><h1>人工智能辅助经济学研究<br><em>工作流与知识库建设</em></h1><p><strong>Ⅰ</strong>　用 Codex 组织一篇实证论文的生产<br><strong>Ⅱ</strong>　从文献检索、个性化写作到数学形式化证明</p><button onclick="go(1)">查看八章目录　→</button></div>')
 add(0,'汇报目录','')
 add(1,'Agent 的基本组成',tbl('组成/在企业面板数据研究中的作用|模型 Model/识别研究目标，决定先查主键还是先核对字段|规则 Instructions/原始表只读，禁止默认删除重复观测|工具 Tools/读取文件，调用 Python、Stata 或数据库|专业知识 Knowledge/查阅数据库字典、变量定义和计量文献|状态与记忆 State/记录已检查的表、运行版本和待决问题|运行环境 Runtime/调度工具，把执行结果交回模型并控制停止条件'))
-add(1,'一次合并失败，Agent 怎样继续？',flow('理解目标|选择工具|执行程序|检查反馈')+tbl('反馈/下一步行动|企业代码类型不一致/检查前导零和编码规则，统一格式后重新检查|企业年份出现重复/按报表类型分组，区分母公司与合并报表|研究方案未指定报表口径/列出两种口径的覆盖范围，交研究者决定|检查通过/保存脚本、合并匹配记录及版本信息')+note('Agent Loop 的关键在于反馈。技术错误可以重新规划和执行，影响研究对象的选择需要研究者判断。'))
 add(1,'如何建立Agent','<section><div>'+code(`# 通用 Python 伪代码
 rules = read_text("agents/processing.md")
 worker = Agent(
@@ -47,12 +46,10 @@ add(3,'从估计结果到经济解释',math('Investmentᵢₜ = β Debtᵢₜ + 
 xtreg investment debt size roa cashflow i.year, fe vce(cluster firm_id)
 gen sample_baseline = e(sample)
 estimates save "baseline.ster"`)+'<label>模拟系数 β = 0.08　·　调整债务率变化</label><p><input type=range min=-20 max=20 value=10 oninput="this.nextElementSibling.textContent=this.value+\' 个百分点 → 投资率变化 \'+(this.value*.08).toFixed(2)+\' 个百分点\'"> <output>10 个百分点 → 投资率变化 0.80 个百分点</output></p>'+note('两项比率均以小数计。拟合变化描述控制给定变量后的关系，因果解释还须论证反向因果和遗漏变量等问题。'))
-add(3,'第二列为什么少了 1,000 个观测？','<p>模拟审查题　同一张回归表，第（2）列增加现金流控制变量，样本数从 15,000 降至 14,000。</p>'+tbl('核查顺序/所需证据/如何处理|定位差集/两列 e(sample) 与企业年份键/分别列出进入、退出的观测|追查来源/合并标识与缺失记录/区分未匹配、未披露与真实零值|分离影响/用第二列样本重跑第一列/分别比较样本变化与增加控制的影响|返修归档/模型编号、日志、正文、表注/从首个错误环节重做并独立复验')+note('如果问题出在数据合并，须重跑后续估计。若仅是表注漏写，则修订表注并复核。归档保留 README、master.do、决策记录和审查问题编号。'))
 add(3,'Agent 的专业知识从哪里来？','<h3>变量为什么这样构造？</h3><p>要能找到经典文献及其数据附录。</p><h3>这个估计量在什么条件下成立？</h3><p>要能定位原定理，区分直接假设和可选验证路径。</p><h3>怎样保留研究者自己的表达，同时守住结论边界？</h3><p>要将写作示例、研究证据和数学验证分别管理。</p>'+note('第二篇从一篇 PDF 如何成为可核查的研究证据开始。'))
 add(4,'RAG 如何为回答提供依据？',flow('提出问题|检索原文|筛选证据|生成回答')+'<p>检索增强生成（Retrieval-Augmented Generation）先在文献集合中找出与问题 q 最相关的 k 个片段，再将片段与问题共同提供给生成模型。</p>'+math('Rₖ(q) = TopKᵢ s(q, dᵢ)　　y ∼ Pθ(· | q, Rₖ(q))')+note('问题　GMM 强一致性需要哪些条件？<br>交付　文献版本、定理编号、页码、原文条件及其适用范围。答复中的解释要和原文陈述分开。'),[['RAG 原始论文','https://arxiv.org/abs/2005.11401'],['PaperQA2 项目','https://github.com/Future-House/paper-qa']])
 add(4,'文献入库：从 Zotero 到文本块',flow('书目与附件|逐页解析|文本切分|向量化与索引')+tbl('步骤/处理方式/为什么保留|Zotero/教材、理论、方法、实证分类/保存作者、DOI、附件标识与版本指纹|PDF 解析/有文字层时优先提取原生文字/保留原始 PDF 和页码|英文 OCR/稀疏页面尝试补识别，记录结果/文字较多也可能有误，需回查原图|Chunking/每页最多 384 tokens 一块，重叠 48/减少边界丢失，跨页定理另行关联')+note('切分示意　第一块覆盖 1–384，第二块从 337 开始。两块共享 48 个 token。定理跨页时，单块命中无法保证条件完整。'),[['Zotero 本地 API','https://www.zotero.org/support/dev/web_api/v3/local_api'],['Tesseract OCR','https://github.com/tesseract-ocr/tesseract']])
 add(4,'Qwen 如何把问题与论文放到一起？','<p>本地使用 Qwen3-Embedding-4B。它将文本编码成 2,560 维向量。问题与候选文本用兼容的编码方式表示，通过余弦相似度排序。</p>'+math('s(q, d) = (v<sub>q</sub>ᵀ v<sub>d</sub>) / (‖v<sub>q</sub>‖ ‖v<sub>d</sub>‖)')+tbl('何时计算/发生什么|新增论文/只为新的文本内容计算向量，重复块复用缓存|提出问题/编码问题向量，与已保存的文献向量计算相似度|更换生成模型/通常可沿用原索引|更换向量模型/表示空间可能改变，需要重新编码或验证兼容性')+note('Embedding 模型负责“哪些内容相关”。生成模型依据返回的证据回答问题。'),[['Qwen 模型卡','https://huggingface.co/Qwen/Qwen3-Embedding-4B'],['Qwen3 Embedding 源码','https://github.com/QwenLM/Qwen3-Embedding']])
-add(4,'主索引与查询副本如何配合？',flow('SQLite 缓存|NPZ 主索引|Qdrant Local 副本')+'<h3>SQLite　复用已有计算</h3><p>按模型版本、权重信息和文本内容识别已计算的向量，保留来源。</p><h3>NPZ　精确检索</h3><p>将单位化向量逐行组成矩阵 V，一次矩阵乘法 Vv<sub>q</sub> 得到全部相似度。以页内最高分代表该页。</p><h3>Qdrant　独立查询</h3><p>将向量、稳定 ID 和页码等元数据组织为数据点。副本可由主库重建，增量核对变化，避免混用不同快照。</p>',[['SQLite','https://www.sqlite.org/docs.html'],['Qdrant 文档','https://qdrant.tech/documentation/']])
 add(4,'混合检索与 MCP 调用',tree('Codex 接收研究问题','MCP 调用本地检索工具','关键词<br>编号与原句|语义相似度<br>中英文问题|公式约束<br>已处理的表达式')+'<p>主检索按页融合关键词和向量排名。RRF 对每份结果表中的名次 r 求 1/(k+r) 后相加，k 用于平滑。指定严格公式条件时，只保留满足约束的候选页。</p>'+more('示例工具请求与验收方式',code(`mathecon_search
 query = 参数空间非紧时，极值估计量的一致性需要哪些替代条件？
 text  = consistency without compactness`)+ '<p>先打开原页，区分正文和参考文献。将定理、直接条件与可选验证引理分别摘录。找不到完整条件时，标明欠缺的上下文。</p>')+note('MCP 负责工具调用。mathecon_status 查看服务，mathecon_search 查询主库，mathecon_retrieve 联合查询语义副本和已有数学对象。'),[['MCP 官方说明','https://modelcontextprotocol.io/docs/getting-started/intro'],['PaperQA','https://github.com/Future-House/paper-qa']])
@@ -82,8 +79,6 @@ const added=(anchor,rows)=>{const i=P.findIndex(x=>x[1]===anchor);if(i<0)throw E
 const block=(t,s)=>'<h3>'+t+'</h3><p>'+s+'</p>', pair=(a,b)=>'<section><div>'+a+'</div><div>'+b+'</div></section>'
 added('Agent 的基本组成',[
 ['同一个模型，怎样分工？',tbl('实证分析 Agent/具体配置|Model/GPT、Qwen 等具备任务推理能力的模型|Instructions/模型清单、变量口径、标准误与结果报告规范|Tools/Stata、Python、R、文件系统与获准的数据接口|Knowledge/计量经济学教材、原始文献、数据库字典|Memory/已确认的研究设计、模型版本和历史回归结果|Runtime/Codex 等提供环境交互与工具反馈的平台')+note('多个角色可以共用同一基础模型。各自的任务上下文、专业规则、输入材料和可调用工具决定了实际分工。')]])
-added('一次合并失败，Agent 怎样继续？',[
-['Agent Loop：从发现文件到任务验收',tbl('轮次/动作/反馈或产物|1–2/检查项目目录，读取三份财务表的表头/企业代码名称不一致|3–4/统一标识，依据字典核对编码长度/发现并处理前导零缺失|5–6/尝试合并，按报表类型追查重复记录/母公司和合并报表同时存在|7/查阅研究方案，未规定时提交研究者/确认使用合并报表|8/按确认口径重新合并/检查主键、匹配比例及样本变化|9/交付数据、脚本、日志和异常清单/总控按预定条件验收')+note('自主执行包括任务理解、规划、选工具、运行、观察、调整和验收。连续失败时保留错误现场，避免无限重试。')]])
 added('如何建立Agent',[
 ['建立 Agent 的六个步骤',flow('连接模型|定义职责|注册工具')+flow('建立反馈循环|创建实例|启动任务')+tbl('配置项/在上一页代码中的含义|read_text/读取角色说明，形成工作规范|Agent()/组合模型、规则和工具，创建执行实例|model 与 instructions/指定大语言模型，传入本次要遵守的指令|tools/注册已实现且获准使用的操作|Runner.run()/把任务交给运行环境，启动执行循环')+'<p>完整实现还要处理工具参数、返回值、上下文、并发、状态保存、错误恢复和权限管理。</p>'],
 ['工具函数与研究脚本有什么区别？',pair(code(`import pandas as pd
@@ -178,7 +173,7 @@ stage('07','独立审查 · Independent Review','冻结论文、复现材料及�
 ['07　独立审查如何分工？',tbl('审查方向/必须核查的证据|数据/筛选、重复键、缺失值、变量计算|代码/从头执行能否复现数值和样本|计量/模型假设、标准误、固定效应与识别|理论/假设是否足以支持公式推导和结论|文献/引文是否真实且支持对应观点|结果/正文、表格与实际估计值能否逐项对照|写作/因果措辞、论证范围和局限性|归档/文件版本、依赖和复现入口是否完整')],
 ['交接记录与任务依赖',pair(code(JSON.stringify({task_id:'TASK-002',agent:'data_processing',status:'completed',inputs:['balance_sheet.csv','cashflow.csv'],outputs:['panel_clean.dta','data_quality_report.md'],checks:{unique_firm_year:true,variables_verified:true,sample_changes_recorded:true},unresolved_issues:[],next_task:'TASK-003'},null,2)),block('文件承载研究成果','提交数据、脚本和日志。只保存“已完成”无法复核实际研究结果。')+block('JSON 承载状态','总控按记录检查文件、样本与验收条件，再分派下一个任务。条件不足时记录原因并暂停受影响的任务。'))],
 ['并行与串行如何安排？',tree('研究者确认研究计划','相互独立的前期任务','文献搜集<br>↓<br>文献综述|数据搜集<br>↓<br>数据处理|理论模型<br>↓<br>识别策略')+flow('数据与模型确认|实证估计|结果分析')+flow('综述与分析汇合|论文整合|独立审查')+note('不同数据库检查、预先指定的多组回归、分章节写作和各类审查可并行。锁定输入版本，各自写入独立目录，正式成果由总控统一合并。')],
-['审查问题怎样退回责任环节？',tbl('编号/模拟问题/优先级与责任人/需要重新执行|R001/企业年份重复/严重 · 数据处理/重建面板及全部下游任务|R002/标准误与正文不符/严重 · 编程/核对模型，必要时重估并更新结果|R003/经济显著性换算错误/重要 · 分析/重算、改正文并复核|R004/原文不支持主张/重要 · 写作/追查原文并修订论证|R005/表注格式不统一/一般 · 写作/排版后复查')+note('原始数据变更从处理环节开始，变量定义变更从构造环节开始。每次修订追踪到受影响的表、正文、归档与复验记录。')]])
+])
 added('RAG 如何为回答提供依据？',[
 ['为什么要维护个人文献库？',tbl('研究难点/相应的处理方式|知识覆盖与时效/持续加入专业论文、教材和手册|引用可靠性/保存作者、年份、版本及页内证据|上下文限制/按问题选取片段，并补回相关上下文|长期积累/通过统一书目与索引跨项目复用|模型迁移/文献与索引独立维护，更换生成模型时继续调用')+flow('普通问答|模型已有信息|生成回答')+flow('检索增强|外部证据|模型综合|核验出处')],
 ['个人知识库的四个建设方向',tbl('方向/解决的问题/主要表示|RAG 文献库/相关研究在哪里，原文说了什么？/论文、文本块、向量|Writing Style/如何保留个人论证与表达习惯？/范例、风格档案、适配器|数学结构库/结论依赖什么定义与条件？/表达式树、类型、关系图|Lean 证明库/给定假设能否推出目标？/形式化声明、依赖与证明')+note('各系统可以独立维护。来源标识把原文和数学对象关联起来，写作范例与事实依据分别管理。')],
@@ -190,7 +185,7 @@ added('文献入库：从 Zotero 到文本块',[
  "text":"…","source":"Zotero","document_hash":"…"}`)+ '<p>当前按页切分，每块最多 384 tokens，相邻重叠 48。进一步定位需保留章节、定理编号、原图坐标和证明位置。</p>']])
 added('Qwen 如何把问题与论文放到一起？',[
 ['Embedding 与生成模型分别做什么？',math('vᵢ = fθ(xᵢ) ∈ ℝᵈ　　v<sub>q</sub> = fθ(q)')+tbl('维度/Embedding 模型/生成模型|输入/文献片段或研究问题/问题、指令和证据|输出/数值向量/文字、分析和程序|任务/表示与相似度检索/理解、推理、组织回答|示例/Qwen3-Embedding-4B/通过 Codex 等调用的语言模型')+note('首次对全部文本编码，新增或修改时处理变化部分。重复读取直接使用缓存。问题向量和文献向量必须在兼容空间中，维度相同不保证语义坐标一致。')],
-['NPZ 为什么能直接完成检索？',math('V = [v₁ᵀ ; v₂ᵀ ; … ; vₙᵀ] ∈ ℝᴺˣᵈ　　s = V v<sub>q</sub>')+'<p>每行对应一个文献向量。问题和文献均单位化时，点积就是余弦相似度。矩阵与向量相乘，得到 N 个相关性分数。</p>'+block('Qdrant 中的一个数据点','Point ID 唯一标识该条记录，Vector 保存向量，Payload 保存文献标识、页码和来源等字段。可按元数据过滤候选，再比较相似度。')+note('Zotero 保存原件，SQLite 维护文本与模型缓存，NPZ 是当前主索引，Qdrant Local 是可重建的查询副本，JSON 用于对象交换。')]])
+])
 added('混合检索与 MCP 调用',[
 ['怎样融合不同检索结果？',tbl('检索方式/适合的问题|关键词/查 Hansen（1982）和定理编号 2.2|语义/用中文查英文论文中非紧参数空间的一致性|公式结构/在已标注的对象中约束算子与变量关系')+math('RRF(d) = ∑ⱼ 1 / (k + rⱼ(d))')+'<p>rⱼ(d) 是候选页在第 j 个列表的名次，k 为平滑常数。RRF 累加每个命中列表的贡献，无需直接相加不同尺度的原始分数。重排序模型则对候选内容再评价，与排名融合分开。</p>'],
 ['MCP 如何连接 Codex 与本地服务？',flow('Codex|MCP Server|本地检索程序|知识库')+tbl('工具/功能|mathecon_status/服务状态与索引信息|mathecon_search/主库联合检索|mathecon_retrieve/文献与数学对象联合查询|mathecon_dimensions/数学维度检查|mathecon_latex_types/LaTeX 表达式类型分析|mathecon_matrix_rules/矩阵性质与规则|mathecon_tensor/张量运算|mathecon_probability/概率与条件期望规则')],
@@ -223,7 +218,7 @@ added('从表达式合法到证明成立',[
 added('Hansen 教材第 14.2 条：严格平稳性',[
 ['平移与因果变换为什么可以交换？',math('(Sₖ x)ₜ = xₜ₊ₖ　　 (Tₕ x)ₜ = h(xₜ, xₜ₋₁, …)')+math('(Sₖ Tₕ x)ₜ = h(xₜ₊ₖ, xₜ₊ₖ₋₁, …) = (Tₕ Sₖ x)ₜ')+'<p>对每个滞后 j，两个下标分别为 (t+k)−j 与 (t−j)+k。整数等式说明两边传给 h 的历史序列逐项相同。</p>'+tbl('环境/核查范围|Linux · Lean 4.35/实值接口和向量路径分布版本有独立验证记录|Mac · Lean 4.29 与 4.36/抽取的 causal_shift 函数等式已通过|Mac 完整模块/扩展草稿待编译，主仓库集成尚未完成')]])
 
-const swap=P[40];P[40]=P[41];P[41]=swap
+const swap=P[36];P[36]=P[37];P[37]=swap
 const starts=titles.map((_,i)=>P.findIndex(x=>x[0]===i))
 P[1][2]='<div class="toc">'+titles.slice(1).map((t,i)=>'<button onclick="go('+starts[i+1]+')"><small>0'+(i+1)+'</small>　'+t+'</button>').join('')+'</div><p>Ⅰ　1–3 章　实证研究分工　　 Ⅱ　4–8 章　个人知识库与专业研究系统</p>'
 P[1][2]+='<div class="outline">'+titles.slice(1).map((t,i)=>more('0'+(i+1)+'　'+t+'　·　'+P.filter(x=>x[0]===i+1).length+' 页',P.map(([c,s],k)=>c===i+1?'<a href="#p'+(k+1)+'">'+(k+1)+'　'+s+'</a>':'').join(''))).join('')+'</div>'
